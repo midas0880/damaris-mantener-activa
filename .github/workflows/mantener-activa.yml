@@ -1,0 +1,17 @@
+name: Mantener activa la tienda
+
+on:
+  schedule:
+    # Cada 10 minutos, las 24 horas (GitHub usa hora UTC)
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  visitar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node visitar.js
